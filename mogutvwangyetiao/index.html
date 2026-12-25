@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蘑菇tv网页跳转登页面_蘑菇tv网页版跳转入口_蘑菇tv在线登录跳转说明</title>
+<meta name="description" content="蘑菇tv网页跳转登页面官方说明：整理蘑菇tv网页版跳转入口、登录跳转方式、常见打不开问题的处理思路，提供清晰的跳转操作指引。">
+<meta name="keywords" content="蘑菇tv网页跳转登页面,蘑菇tv网页版跳转入口,蘑菇tv在线登录跳转说明">
+<link rel="canonical" href="https://www.mogutv-jump.example/">
+<meta property="og:title" content="蘑菇tv网页跳转登页面_蘑菇tv网页版跳转入口">
+<meta property="og:description" content="蘑菇tv网页跳转登页面操作说明与网页版跳转入口指引，帮助用户快速理解跳转登录流程。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#5b3fd6;
+  --brand-2:#8a6cf0;
+  --brand-soft:#efeaff;
+  --ink:#1c1a2e;
+  --ink-2:#4a4763;
+  --line:#e3e0f0;
+  --bg:#f7f6fd;
+  --card:#ffffff;
+  --ok:#12a36b;
+  --warn:#c9761a;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(52,38,120,.10);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus{color:var(--brand-2);text-decoration:underline}
+:focus-visible{outline:3px solid var(--brand-2);outline-offset:3px;border-radius:6px}
+.wrap{width:min(100% - 2.4rem,var(--maxw));margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.navbar{display:flex;align-items:center;gap:1rem;padding:.75rem 0}
+.logo{
+  display:flex;align-items:center;gap:.55rem;
+  font-size:1.22rem;font-weight:800;letter-spacing:.5px;color:var(--ink);
+}
+.logo:hover{text-decoration:none;color:var(--brand)}
+.logo .dot{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#fff;display:grid;place-items:center;font-size:.95rem;
+  box-shadow:0 6px 16px rgba(91,63,214,.35);
+}
+nav.main{margin-left:auto}
+nav.main ul{display:flex;gap:.35rem;list-style:none;margin:0;padding:0}
+nav.main a{
+  display:block;padding:.45rem .8rem;border-radius:10px;
+  color:var(--ink-2);font-weight:600;font-size:.95rem;
+}
+nav.main a:hover,nav.main a:focus{background:var(--brand-soft);color:var(--brand);text-decoration:none}
+nav.main a.active{background:var(--brand);color:#fff}
+.burger{
+  display:none;margin-left:auto;width:44px;height:44px;
+  border:1px solid var(--line);background:#fff;border-radius:12px;
+  cursor:pointer;align-items:center;justify-content:center;
+}
+.burger span{display:block;width:20px;height:2px;background:var(--ink);position:relative}
+.burger span::before,.burger span::after{
+  content:"";position:absolute;left:0;width:20px;height:2px;background:var(--ink);
+}
+.burger span::before{top:-6px}
+.burger span::after{top:6px}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 85% -10%,rgba(138,108,240,.35),transparent 60%),
+    linear-gradient(160deg,#241d52 0%,#3a2c86 55%,#5b3fd6 100%);
+  color:#fff;
+  padding:clamp(2.4rem,6vw,4.6rem) 0 clamp(2.6rem,6vw,4.8rem);
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% -10%;height:60%;
+  background:radial-gradient(closest-side,rgba(255,255,255,.14),transparent);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center;position:relative;z-index:1}
+.badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  padding:.3rem .85rem;border-radius:999px;font-size:.82rem;font-weight:600;
+}
+.badge i{width:7px;height:7px;border-radius:50%;background:#7ef2b6;display:inline-block;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.hero h1{font-size:clamp(1.7rem,3.6vw,2.7rem);line-height:1.3;margin:1rem 0 .9rem;letter-spacing:.3px}
+.hero h1 em{font-style:normal;color:#ffd980}
+.hero p.lead{color:rgba(255,255,255,.88);font-size:clamp(.95rem,1.6vw,1.06rem);margin:0 0 1.5rem;max-width:34em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;
+  padding:.75rem 1.35rem;border-radius:12px;font-weight:700;font-size:.96rem;
+  border:1px solid transparent;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+  font-family:inherit;
+}
+.btn-primary{background:#fff;color:#3a2c86}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.25);text-decoration:none;color:#3a2c86}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.4)}
+.btn-ghost:hover{background:rgba(255,255,255,.22);transform:translateY(-2px);text-decoration:none;color:#fff}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:2rem}
+.hero-stats div b{display:block;font-size:1.35rem;color:#ffd980}
+.hero-stats div span{font-size:.84rem;color:rgba(255,255,255,.75)}
+.device{
+  background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.06));
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:22px;padding:1.1rem;box-shadow:0 24px 60px rgba(0,0,0,.35);
+}
+.device img{border-radius:14px;aspect-ratio:16/11;object-fit:cover;width:100%}
+.device-bar{display:flex;gap:.4rem;margin-bottom:.8rem}
+.device-bar i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.45)}
+.device-cap{font-size:.82rem;color:rgba(255,255,255,.8);margin-top:.7rem}
+
+/* sections */
+section{padding:clamp(2.6rem,5vw,4rem) 0}
+.sec-head{max-width:52rem;margin-bottom:1.8rem}
+.eyebrow{
+  display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:.14em;
+  color:var(--brand);background:var(--brand-soft);padding:.25rem .7rem;border-radius:8px;margin-bottom:.7rem;
+}
+h2{font-size:clamp(1.35rem,2.6vw,1.85rem);line-height:1.35;margin:.2rem 0 .7rem}
+h3{font-size:1.08rem;margin:0 0 .5rem}
+.sec-head p{color:var(--ink-2);margin:0}
+.grid{display:grid;gap:1.1rem}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.35rem;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#cfc6f5}
+.card p{color:var(--ink-2);font-size:.94rem;margin:.4rem 0 0}
+.card .num{
+  width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand);font-weight:800;margin-bottom:.8rem;
+}
+.card img{border-radius:12px;margin-bottom:.9rem;aspect-ratio:16/10;object-fit:cover}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:st}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem 1.2rem;
+  position:relative;transition:border-color .2s,box-shadow .2s,transform .2s;
+}
+.step:hover{border-color:var(--brand-2);transform:translateY(-3px);box-shadow:var(--shadow)}
+.step::before{
+  counter-increment:st;content:counter(st,decimal-leading-zero);
+  font-size:1.9rem;font-weight:800;color:var(--brand-soft);
+  position:absolute;top:.5rem;right:.9rem;letter-spacing:-1px;
+}
+.step h3{color:var(--ink);font-size:1rem}
+.step p{font-size:.9rem;color:var(--ink-2);margin:.35rem 0 0}
+
+/* filter / tabs */
+.toolbar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.2rem}
+.tabs{display:flex;flex-wrap:wrap;gap:.45rem}
+.tab{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.42rem 1rem;border-radius:999px;font-size:.88rem;font-weight:600;cursor:pointer;font-family:inherit;
+  transition:background .18s,color .18s,border-color .18s;
+}
+.tab:hover{border-color:var(--brand-2);color:var(--brand)}
+.tab[aria-selected="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.search{
+  margin-left:auto;display:flex;gap:.4rem;align-items:center;
+}
+.search input{
+  border:1px solid var(--line);border-radius:10px;padding:.5rem .85rem;font-size:.9rem;
+  font-family:inherit;min-width:12rem;color:var(--ink);background:#fff;
+}
+.search input:focus{border-color:var(--brand-2);outline:none;box-shadow:0 0 0 3px rgba(138,108,240,.18)}
+.search button{
+  border:1px solid var(--brand);background:var(--brand);color:#fff;border-radius:10px;
+  padding:.5rem .9rem;font-size:.88rem;font-weight:600;cursor:pointer;font-family:inherit;
+}
+.search button:hover{background:var(--brand-2)}
+.result-note{font-size:.86rem;color:var(--ink-2);margin-bottom:1rem}
+.faq-card .meta{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;font-size:.8rem;color:var(--ink-2);margin-top:.9rem}
+.pill{background:var(--brand-soft);color:var(--brand);padding:.12rem .55rem;border-radius:6px;font-weight:700}
+.like-btn{
+  margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.28rem .75rem;font-size:.84rem;cursor:pointer;color:var(--ink-2);font-family:inherit;
+  transition:all .18s;
+}
+.like-btn:hover{border-color:var(--brand-2);color:var(--brand)}
+.like-btn.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.hidden{display:none !important}
+
+/* FAQ */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+.faq-item h3{margin:0}
+.faq-q{
+  width:100%;text-align:left;background:none;border:0;padding:1rem 1.15rem;cursor:pointer;
+  font-size:.98rem;font-weight:700;color:var(--ink);font-family:inherit;display:flex;gap:1rem;align-items:center;
+}
+.faq-q::after{content:"+";margin-left:auto;font-size:1.25rem;color:var(--brand);font-weight:700;transition:transform .2s}
+.faq-item.open .faq-q::after{transform:rotate(45deg)}
+.faq-q:hover{background:var(--brand-soft)}
+.faq-a{padding:0 1.15rem 1rem;color:var(--ink-2);font-size:.93rem;border-top:1px dashed var(--line);padding-top:.85rem}
+
+/* checklist */
+.checklist{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}
+.checklist li{
+  display:flex;gap:.7rem;background:#fff;border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;
+  font-size:.94rem;color:var(--ink-2);
+}
+.checklist li::before{
+  content:"✓";color:var(--ok);font-weight:800;flex:0 0 auto;
+}
+
+/* notice */
+.notice{
+  background:linear-gradient(135deg,#efeaff,#f7f4ff);
+  border:1px solid #d8cffa;border-radius:var(--radius);padding:1.4rem 1.5rem;
+}
+.notice h3{color:#3a2c86}
+.notice p{color:var(--ink-2);font-size:.94rem;margin:.5rem 0 0}
+
+/* footer */
+footer.site{
+  background:#1c1a33;color:#c9c5e6;padding:2.6rem 0 1.4rem;margin-top:1rem;
+}
+footer.site a{color:#cfc8ff}
+footer.site a:hover{color:#fff}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+.foot-grid h4{color:#fff;font-size:.95rem;margin:0 0 .8rem}
+.foot-grid ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem;font-size:.9rem}
+.foot-brand p{font-size:.9rem;color:#a9a4c9;max-width:26rem}
+.foot-bottom{
+  border-top:1px solid #2e2b4d;margin-top:1.8rem;padding-top:1rem;
+  display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;font-size:.82rem;color:#8f8ab3;
+}
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;z-index:60;
+  width:46px;height:46px;border-radius:14px;border:0;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.1rem;box-shadow:0 10px 26px rgba(91,63,214,.4);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{transform:translateY(-3px);background:var(--brand-2)}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.4rem);
+  background:#1c1a33;color:#fff;padding:.7rem 1.2rem;border-radius:12px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:all .25s;z-index:80;box-shadow:0 12px 30px rgba(0,0,0,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* responsive */
+@media (max-width:1024px){
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem}
+  .g3{grid-template-columns:1fr}
+  .g2{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .burger{display:flex}
+  nav.main{position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:0 16px 30px rgba(52,38,120,.12);display:none;padding:.6rem 1.2rem 1rem}
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;gap:.15rem}
+  nav.main a{padding:.7rem .8rem}
+  .search{margin-left:0;width:100%}
+  .search input{flex:1;min-width:0}
+  .steps{grid-template-columns:1fr}
+  .g4{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .hero-stats{gap:1.1rem}
+}
+@media (max-width:420px){
+  body{font-size:.97rem}
+  .wrap{width:calc(100% - 1.6rem)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "name":"蘑菇tv网页跳转登页面",
+      "url":"https://www.mogutv-jump.example/",
+      "description":"蘑菇tv网页跳转登页面官方说明站点，提供网页版跳转入口、登录跳转流程与排查思路。",
+      "inLanguage":"zh-CN"
+    },
+    {
+      "@type":"Organization",
+      "name":"蘑菇tv网页跳转登页面",
+      "url":"https://www.mogutv-jump.example/",
+      "logo":"https://www.mogutv-jump.example/logo.svg"
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {
+          "@type":"Question",
+          "name":"蘑菇tv网页跳转登页面打不开怎么办？",
+          "acceptedAnswer":{"@type":"Answer","text":"先确认网络连接正常，再清理浏览器缓存并更换无痕窗口访问；若仍无法进入，可换一个浏览器内核或稍后重试。"}
+        },
+        {
+          "@type":"Question",
+          "name":"跳转后提示登录状态失效是什么原因？",
+          "acceptedAnswer":{"@type":"Answer","text":"多与浏览器禁用了本地存储、开启了拦截插件或同时登录设备过多有关，允许站点存储并退出多余设备即可恢复。"}
+        },
+        {
+          "@type":"Question",
+          "name":"手机端跳转和电脑端有什么区别？",
+          "acceptedAnswer":{"@type":"Answer","text":"跳转逻辑一致，但手机端建议使用系统浏览器而非第三方内置浏览器，避免跳转链路被中间页截断。"}
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap navbar">
+    <a class="logo" href="#top"><span class="dot">蘑</span>蘑菇tv网页跳转登页面</a>
+    <button class="burger" id="burger" aria-label="展开或收起导航" aria-expanded="false" aria-controls="navmain">
+      <span></span>
+    </button>
+    <nav class="main" id="navmain" aria-label="主导航">
+      <ul>
+        <li><a href="#intro" class="active">跳转说明</a></li>
+        <li><a href="#flow">操作步骤</a></li>
+        <li><a href="#guide">场景指引</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#notes">注意事项</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="badge"><i></i>2026 年 12 月更新 · 跳转链路说明页</span>
+        <h1>蘑菇tv网页跳转登页面：一次讲清<em>网页版跳转入口</em>与登录跳转方式</h1>
+        <p class="lead">很多人搜索“蘑菇tv网页跳转登页面”，其实想确认三件事：跳转入口在哪、跳转后为什么出现登录页、以及跳转失败时该怎么排查。本页把这三件事拆解成可执行的步骤，减少反复试错。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#flow">查看跳转步骤 →</a>
+          <a class="btn btn-ghost" href="#faq">先看常见问题</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>4 步</b><span>标准跳转流程</span></div>
+          <div><b>6 类</b><span>常见失败场景</span></div>
+          <div><b>3 端</b><span>浏览器适配</span></div>
+        </div>
+      </div>
+      <div class="device" aria-hidden="false">
+        <div class="device-bar"><i></i><i></i><i></i></div>
+        <img src="https://picsum.photos/seed/mogutv-jump/900/620" alt="蘑菇tv网页跳转登页面的浏览器跳转示意画面" loading="lazy" width="900" height="620">
+        <p class="device-cap">跳转过程由浏览器完成，建议使用地址栏完整输入或可靠入口。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section id="intro">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">跳转说明</span>
+        <h2>为什么会出现“蘑菇tv网页跳转登页面”</h2>
+        <p>“跳转登页面”并不是一个独立功能，而是访问链路中的中转环节。理解它的作用，比反复寻找“新链接”更有效。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <div class="num">01</div>
+          <h3>入口识别与中转</h3>
+          <p>当你从搜索结果、分享卡片或二维码进入时，系统会先判断来源与终端类型，再决定跳转到网页版地址还是提示打开对应客户端，因此你会看到一个过渡页面。</p>
+        </article>
+        <article class="card">
+          <div class="num">02</div>
+          <h3>登录态校验</h3>
+          <p>跳转后若本地没有有效的登录凭证，页面会自动引导至登录环节。这一步是常规安全校验，与账号封禁无关，重新登录成功后一般会回到原目标页面。</p>
+        </article>
+        <article class="card">
+          <div class="num">03</div>
+          <h3>终端适配分流</h3>
+          <p>电脑端会直接进入网页版；手机端若内置于第三方 App 的浏览器，跳转链路常被截断。此时复制地址到系统浏览器打开，成功率明显更高。</p>
+        </article>
+        <article class="card">
+          <div class="num">04</div>
+          <h3>缓存与版本兼容</h3>
+          <p>旧版浏览器对内嵌页面的存储与跳转支持较弱，容易卡在跳转页。保持浏览器为近期版本，可减少一半以上的白屏与死循环问题。</p>
+        </article>
+        <article class="card">
+          <div class="num">05</div>
+          <h3>网络环境影响</h3>
+          <p>公共网络、公司内网或代理工具会改写跳转请求，导致超时。切换为稳定的家庭网络，或在移动网络下重试，通常能立刻恢复。</p>
+        </article>
+        <article class="card">
+          <div class="num">06</div>
+          <h3>提示信息判读</h3>
+          <p>跳转页出现的提示语值得细看：提示“网络异常”多为链路问题，提示“登录已失效”多为凭证问题，提示“参数错误”则往往是链接复制不完整。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLOW -->
+  <section id="flow" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">操作步骤</span>
+        <h2>蘑菇tv网页版跳转入口的标准操作流程</h2>
+        <p>按以下四步执行，绝大多数“跳转登页面”问题可在两分钟内得到确认。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>确认终端与浏览器</h3>
+          <p>手机建议使用系统自带浏览器或主流浏览器，电脑建议使用近期版本。避免在聊天软件内置浏览器中完成跳转。</p>
+        </article>
+        <article class="step">
+          <h3>输入完整入口地址</h3>
+          <p>手工输入或粘贴完整地址，注意不要遗漏末尾路径，也不要使用被截断的短链接，否则跳转会被判定为参数错误。</p>
+        </article>
+        <article class="step">
+          <h3>等待自动跳转完成</h3>
+          <p>页面加载后通常自动完成跳转，期间不要连续刷新。若超过十秒未变化，再手动点击页面上的继续按钮。</p>
+        </article>
+        <article class="step">
+          <h3>完成登录并返回</h3>
+          <p>进入登录环节后按提示完成验证，成功后会回到原本要访问的页面，此时再收藏当前地址，后续访问更顺畅。</p>
+        </article>
+      </div>
+      <div class="notice" style="margin-top:1.6rem">
+        <h3>小提示：收藏的正确姿势</h3>
+        <p>跳转成功、页面稳定显示后，再保存当前地址为书签。保存跳转中间页地址，往往会在下次访问时重复经过登录校验。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUIDE with filter -->
+  <section id="guide">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">场景指引</span>
+        <h2>不同使用场景下的跳转登录说明</h2>
+        <p>按设备与网络环境筛选，快速定位与你情况相符的指引内容。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="tabs" role="tablist" aria-label="场景筛选">
+          <button class="tab" role="tab" aria-selected="true" data-cat="all">全部</button>
+          <button class="tab" role="tab" aria-selected="false" data-cat="mobile">手机端</button>
+          <button class="tab" role="tab" aria-selected="false" data-cat="desktop">电脑端</button>
+          <button class="tab" role="tab" aria-selected="false" data-cat="network">网络异常</button>
+        </div>
+        <div class="search">
+          <label for="q" class="hidden">搜索指引</label>
+          <input id="q" type="search" placeholder="输入关键词，如：无痕、缓存">
+          <button id="qbtn" type="button">筛选</button>
+        </div>
+      </div>
+      <p class="result-note" id="note" aria-live="polite">当前显示全部 6 条指引。</p>
+
+      <div class="grid g2" id="cards">
+        <article class="card faq-card" data-cat="mobile" data-keys="手机 系统浏览器 内嵌 跳转 登录">
+          <h3>手机端内置浏览器跳转中断</h3>
+          <p>在社交软件里点开链接，页面常卡在过渡层。原因是内置浏览器对内嵌存储限制较多。解决方式是长按链接复制，粘贴到系统浏览器地址栏重新打开。</p>
+          <div class="meta">
+            <span class="pill">手机端</span>
+            <span>更新于 2026-12-18</span>
+            <button class="like-btn" type="button" data-like="12">有用 <span class="cnt">12</span></button>
+          </div>
+        </article>
+        <article class="card faq-card" data-cat="mobile" data-keys="手机 登录 失效 凭证 存储">
+          <h3>手机端登录后反复回到跳转页</h3>
+          <p>通常是没有允许浏览器保存站点数据，或开启了无痕模式。关闭无痕、允许本地存储后重新走一遍跳转流程，登录凭证即可被正确记录。</p>
+          <div class="meta">
+            <span class="pill">手机端</span>
+            <span>更新于 2026-12-19</span>
+            <button class="like-btn" type="button" data-like="9">有用 <span class="cnt">9</span></button>
+          </div>
+        </article>
+        <article class="card faq-card" data-cat="desktop" data-keys="电脑 缓存 清理 跳转 白屏">
+          <h3>电脑端跳转页白屏</h3>
+          <p>多为旧缓存与脚本冲突。按快捷键清空浏览器缓存后，使用无痕窗口重试一次；若无痕窗口正常，说明是扩展插件拦截了跳转请求。</p>
+          <div class="meta">
+            <span class="pill">电脑端</span>
+            <span>更新于 2026-12-20</span>
+            <button class="like-btn" type="button" data-like="15">有用 <span class="cnt">15</span></button>
+          </div>
+        </article>
+        <article class="card faq-card" data-cat="desktop" data-keys="电脑 参数 错误 链接 完整">
+          <h3>电脑端提示参数错误</h3>
+          <p>多数是复制的地址被截断，或混入了多余字符。请核对地址完整长度，尽量从官方说明页重新复制，不要二手转发文本。</p>
+          <div class="meta">
+            <span class="pill">电脑端</span>
+            <span>更新于 2026-12-21</span>
+            <button class="like-btn" type="button" data-like="7">有用 <span class="cnt">7</span></button>
+          </div>
+        </article>
+        <article class="card faq-card" data-cat="network" data-keys="网络 超时 内网 代理 跳转失败">
+          <h3>网络异常导致跳转超时</h3>
+          <p>公司内网与部分代理规则会拦截跳转请求。切换到移动网络或家庭宽带后重试，若立即恢复，说明此前是网络策略问题而非站点故障。</p>
+          <div class="meta">
+            <span class="pill">网络异常</span>
+            <span>更新于 2026-12-22</span>
+            <button class="like-btn" type="button" data-like="11">有用 <span class="cnt">11</span></button>
+          </div>
+        </article>
+        <article class="card faq-card" data-cat="network" data-keys="网络 慢 DNS 加载 等待">
+          <h3>加载很慢但最终能进入</h3>
+          <p>与域名解析速度和线路有关。可尝试切换网络后重新访问，或在同一网络下等待一次完整加载，之后命中缓存速度会明显改善。</p>
+          <div class="meta">
+            <span class="pill">网络异常</span>
+            <span>更新于 2026-12-23</span>
+            <button class="like-btn" type="button" data-like="6">有用 <span class="cnt">6</span></button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">常见问题</span>
+        <h2>关于蘑菇tv网页跳转登页面的高频疑问</h2>
+        <p>点击问题可展开答案，便于快速对照自身情况。</p>
+      </div>
+      <div id="faqlist">
+        <div class="faq-item">
+          <h3><button class="faq-q" type="button">蘑菇tv网页跳转登页面一直打不开怎么办？</button></h3>
+          <div class="faq-a" hidden>先检查网络是否可用，再清空浏览器缓存并用无痕窗口访问。若依旧失败，更换浏览器内核或换一条网络线路重试，多数情况可恢复。</div>
+        </div>
+        <div class="faq-item">
+          <h3><button class="faq-q" type="button">为什么跳转之后总要求重新登录？</button></h3>
+          <div class="faq-a" hidden>这属于正常的登录态校验。浏览器禁用本地存储、开启无痕模式、或者同时登录设备过多，都会导致凭证不被保留，需要在跳转后重新完成一次登录。</div>
+        </div>
+        <div class="faq-item">
+          <h3><button class="faq-q" type="button">手机和电脑的跳转入口是同一个吗？</button></h3>
+          <div class="faq-a" hidden>入口逻辑一致，但系统会根据终端类型做分流。手机端更推荐在系统浏览器中打开，避免第三方内置浏览器截断跳转链路。</div>
+        </div>
+        <div class="faq-item">
+          <h3><button class="faq-q" type="button">跳转页面提示“链接已失效”怎么理解？</button></h3>
+          <div class="faq-a" hidden>多与链接被二次转发、超出有效时长或被截断有关。回到说明页重新获取完整地址，再按标准四步流程操作，通常即可正常跳转。</div>
+        </div>
+        <div class="faq-item">
+          <h3><button class="faq-q" type="button">跳转后页面显示不全或错位？</button></h3>
+          <div class="faq-a" hidden>常见于浏览器缩放比例异常或页面被强制桌面模式。恢复默认缩放比例，并在移动端关闭“请求桌面网站”，刷新后即可正常排版。</div>
+        </div>
+        <div class="faq-item">
+          <h3><button class="faq-q" type="button">跳转过程中可以多次刷新吗？</button></h3>
+          <div class="faq-a" hidden>不建议。连续刷新会打断跳转请求，反而容易进入循环。等待十秒无反应后再手动点击继续，是更稳妥的处理方式。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOTES -->
+  <section id="notes">
+    <div class="wrap grid g2">
+      <div>
+        <div class="sec-head">
+          <span class="eyebrow">注意事项</span>
+          <h2>跳转前的自查清单</h2>
+          <p>逐项确认，可显著降低跳转失败概率。</p>
+        </div>
+        <ul class="checklist">
+          <li>浏览器为近期版本，未长期未更新。</li>
+          <li>地址完整无截断，未混入多余空格。</li>
+          <li>未开启无痕模式或强隐私拦截插件。</li>
+          <li>网络稳定，非受限内网或异常代理。</li>
+          <li>跳转成功后已重新保存书签地址。</li>
+        </ul>
+      </div>
+      <div>
+        <div class="sec-head">
+          <span class="eyebrow">安全提示</span>
+          <h2>识别可靠入口的三条原则</h2>
+          <p>信息安全与访问效率同等重要。</p>
+        </div>
+        <div class="grid" style="gap:.9rem">
+          <article class="card">
+            <h3>看来源</h3>
+            <p>优先使用官方说明页或你自己保存的书签，不轻信陌生群聊中带缩略语的跳转链接。</p>
+          </article>
+          <article class="card">
+            <h3>看提示</h3>
+            <p>正常跳转只会要求登录验证，不会索要短信验证码以外的敏感信息，遇到异常要求立即停止操作。</p>
+          </article>
+          <article class="card">
+            <h3>看环境</h3>
+            <p>在私人设备与可信网络上完成跳转登录，公共设备使用后记得退出账号并清理浏览记录。</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <h4>蘑菇tv网页跳转登页面</h4>
+        <p>本页用于说明蘑菇tv网页版跳转入口、登录跳转流程与常见问题处理思路，帮助用户更清楚地完成跳转操作。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#intro">跳转说明</a></li>
+          <li><a href="#flow">操作步骤</a></li>
+          <li><a href="#guide">场景指引</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>常见主题</h4>
+        <ul>
+          <li><a href="#guide">手机端跳转</a></li>
+          <li><a href="#guide">电脑端跳转</a></li>
+          <li><a href="#notes">跳转自查</a></li>
+          <li><a href="#notes">入口安全</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>页面信息</h4>
+        <ul>
+          <li>更新日期：2026-12-24</li>
+          <li>内容类型：使用说明</li>
+          <li>适用设备：手机 / 电脑</li>
+          <li>语言：简体中文</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 蘑菇tv网页跳转登页面 · 说明性内容，仅供了解跳转流程</span>
+      <span>关键词：蘑菇tv网页跳转登页面 · 蘑菇tv网页版跳转入口</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="totop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var burger=document.getElementById('burger'),nav=document.getElementById('navmain');
+  burger.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      if(window.innerWidth<=768){nav.classList.remove('open');burger.setAttribute('aria-expanded','false');}
+      nav.querySelectorAll('a').forEach(function(x){x.classList.remove('active');});
+      a.classList.add('active');
+    });
+  });
+
+  /* Toast */
+  var toast=document.getElementById('toast'),tid;
+  function showToast(msg){
+    toast.textContent=msg;toast.classList.add('show');
+    clearTimeout(tid);tid=setTimeout(function(){toast.classList.remove('show');},2000);
+  }
+
+  /* 场景筛选 + 搜索 */
+  var tabs=[].slice.call(document.querySelectorAll('.tab')),
+      cards=[].slice.call(document.querySelectorAll('#cards .faq-card')),
+      q=document.getElementById('q'),note=document.getElementById('note'),
+      activeCat='all';
+  function apply(){
+    var kw=(q.value||'').trim().toLowerCase();
+    if(kw && activeCat==='all'){activeCat='all';}
+    var n=0;
+    cards.forEach(function(c){
+      var okCat=(activeCat==='all')||(c.dataset.cat===activeCat);
+      var text=(c.textContent+' '+(c.dataset.keys||'')).toLowerCase();
+      var okKw=!kw||text.indexOf(kw)>-1;
+      var show=okCat&&okKw;
+      c.classList.toggle('hidden',!show);
+      if(show)n++;
+    });
+    note.textContent= n? ('当前显示 '+n+' 条指引'+(kw?('，关键词“'+kw+'”'):'')+'。') :
+      '没有匹配到指引，换个关键词试试，例如“缓存”“无痕”“网络”。';
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      tabs.forEach(function(x){x.setAttribute('aria-selected','false');});
+      t.setAttribute('aria-selected','true');
+      activeCat=t.dataset.cat;apply();
+    });
+  });
+  document.getElementById('qbtn').addEventListener('click',apply);
+  q.addEventListener('input',apply);
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(b){
+    b.addEventListener('click',function(){
+      var cnt=b.querySelector('.cnt'), v=parseInt(b.dataset.like,10);
+      if(b.classList.contains('on')){
+        b.classList.remove('on');cnt.textContent=v;b.setAttribute('aria-pressed','false');
+      }else{
+        b.classList.add('on');cnt.textContent=v+1;b.setAttribute('aria-pressed','true');
+        showToast('已标记这条指引对你有帮助');
+      }
+    });
+    b.setAttribute('aria-pressed','false');
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.setAttribute('aria-expanded','false');
+    btn.addEventListener('click',function(){
+      var item=btn.closest('.faq-item'),panel=item.querySelector('.faq-a');
+      var open=item.classList.toggle('open');
+      panel.hidden=!open;
+      btn.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  /* 回到顶部 */
+  var top=document.getElementById('totop');
+  window.addEventListener('scroll',function(){
+    top.classList.toggle('show',window.scrollY>520);
+  },{passive:true});
+  top.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+})();
+</script>
+</body>
+</html>
